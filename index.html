@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Teste Final — Preview Landing Page</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', sans-serif; color: #1a1a2e; background: #f8f9fa; }
+
+  /* HEADER / HERO */
+  .hero {
+    background: linear-gradient(135deg, #0d1b2a 0%, #1a3a5c 60%, #1e6091 100%);
+    color: #fff;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    background: rgba(0,0,0,0.2);
+  }
+  .logo { font-size: 1.2rem; font-weight: 700; letter-spacing: 2px; color: #7ecef4; }
+  .topbar-cta {
+    background: #e8c547;
+    color: #1a1a2e;
+    padding: 10px 24px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+  }
+  .hero-content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 80px 60px;
+    gap: 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .hero-text { flex: 1; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(126,206,244,0.15);
+    border: 1px solid #7ecef4;
+    color: #7ecef4;
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-size: 3.2rem;
+    line-height: 1.15;
+    margin-bottom: 24px;
+    font-weight: 800;
+  }
+  .hero h1 em { color: #e8c547; font-style: normal; }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.7;
+    margin-bottom: 40px;
+    max-width: 480px;
+  }
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: #e8c547;
+    color: #1a1a2e;
+    padding: 16px 32px;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 1rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); }
+  .btn-secondary {
+    border: 2px solid rgba(255,255,255,0.4);
+    color: #fff;
+    padding: 14px 28px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .hero-image {
+    width: 380px;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .doctor-card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 24px;
+    padding: 32px;
+    text-align: center;
+  }
+  .doctor-avatar {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    border: 4px solid #7ecef4;
+    margin: 0 auto 20px;
+    background: linear-gradient(135deg, #1e6091, #7ecef4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    color: #fff;
+  }
+  .doctor-name { font-size: 1.4rem; font-weight: 700; margin-bottom: 6px; }
+  .doctor-spec { color: #7ecef4; font-size: 0.9rem; letter-spacing: 1px; margin-bottom: 20px; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+  .stat { background: rgba(255,255,255,0.08); border-radius: 12px; padding: 14px; }
+  .stat-num { font-size: 1.5rem; font-weight: 800; color: #e8c547; }
+  .stat-label { font-size: 0.72rem; color: rgba(255,255,255,0.6); margin-top: 2px; }
+
+  /* SOCIAL PROOF */
+  .trust-bar {
+    background: #fff;
+    padding: 24px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    border-bottom: 1px solid #e8ecf0;
+    flex-wrap: wrap;
+  }
+  .trust-item { display: flex; align-items: center; gap: 10px; color: #555; font-size: 0.9rem; font-weight: 600; }
+  .trust-icon { font-size: 1.4rem; }
+
+  /* SECTIONS */
+  section { padding: 80px 60px; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.75rem;
+    color: #1e6091;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  h2 { font-size: 2.2rem; font-weight: 800; line-height: 1.2; margin-bottom: 16px; color: #0d1b2a; }
+  .subtitle { color: #555; font-size: 1.05rem; line-height: 1.7; max-width: 600px; }
+
+  /* SERVICES */
+  .services { background: #fff; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+  .card {
+    border: 1px solid #e8ecf0;
+    border-radius: 20px;
+    padding: 32px;
+    transition: box-shadow 0.2s;
+  }
+  .card:hover { box-shadow: 0 8px 32px rgba(30,96,145,0.12); }
+  .card-icon { font-size: 2rem; margin-bottom: 16px; }
+  .card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; color: #0d1b2a; }
+  .card p { color: #666; font-size: 0.92rem; line-height: 1.6; }
+
+  /* RESULTS */
+  .results { background: #f0f6fc; }
+  .results-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 48px; }
+  .result-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 36px;
+    text-align: center;
+    border-top: 4px solid #1e6091;
+  }
+  .result-num { font-size: 3rem; font-weight: 900; color: #1e6091; margin-bottom: 8px; }
+  .result-desc { color: #555; font-size: 0.95rem; }
+
+  /* TESTIMONIALS */
+  .testimonials { background: #0d1b2a; color: #fff; }
+  .testimonials h2 { color: #fff; }
+  .testi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 48px; }
+  .testi-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 32px;
+  }
+  .stars { color: #e8c547; font-size: 1.2rem; margin-bottom: 16px; }
+  .testi-text { color: rgba(255,255,255,0.8); font-size: 0.95rem; line-height: 1.7; margin-bottom: 20px; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, #1e6091, #7ecef4);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; color: #fff;
+  }
+  .testi-name { font-weight: 700; font-size: 0.9rem; }
+  .testi-spec { color: rgba(255,255,255,0.5); font-size: 0.8rem; }
+
+  /* CTA SECTION */
+  .cta-section {
+    background: linear-gradient(135deg, #1e6091, #0d1b2a);
+    color: #fff;
+    text-align: center;
+  }
+  .cta-section h2 { color: #fff; font-size: 2.5rem; max-width: 700px; margin: 0 auto 16px; }
+  .cta-section p { color: rgba(255,255,255,0.75); font-size: 1.05rem; max-width: 500px; margin: 0 auto 40px; }
+  .cta-form {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .form-group { margin-bottom: 16px; text-align: left; }
+  .form-group label { display: block; font-size: 0.85rem; color: rgba(255,255,255,0.7); margin-bottom: 6px; }
+  .form-group input {
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    font-size: 0.95rem;
+    outline: none;
+  }
+  .form-group input::placeholder { color: rgba(255,255,255,0.35); }
+  .form-submit {
+    width: 100%;
+    background: #e8c547;
+    color: #0d1b2a;
+    border: none;
+    padding: 16px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 8px;
+    letter-spacing: 0.5px;
+    transition: opacity 0.2s;
+  }
+  .form-submit:hover { opacity: 0.9; }
+  .form-note { font-size: 0.8rem; color: rgba(255,255,255,0.4); margin-top: 12px; }
+
+  /* FOOTER */
+  footer { background: #07101a; color: rgba(255,255,255,0.4); padding: 32px 60px; text-align: center; font-size: 0.85rem; }
+
+  /* PREVIEW BANNER */
+  .preview-banner {
+    background: #e8c547;
+    color: #0d1b2a;
+    text-align: center;
+    padding: 12px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  @media (max-width: 900px) {
+    .hero-content { flex-direction: column; padding: 60px 24px; }
+    .hero-image { width: 100%; }
+    .cards, .results-grid, .testi-grid { grid-template-columns: 1fr; }
+    section { padding: 60px 24px; }
+    .trust-bar { gap: 24px; }
+    .topbar { padding: 16px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PREVIEW BANNER -->
+<div class="preview-banner">
+  ⚠️ PREVIEW — Landing Page Personalizada para Dr. Teste Final · Plano Essencial · Pulso Digital
+</div>
+
+<!-- TOPBAR -->
+<div class="hero">
+  <div class="topbar">
+    <div class="logo">DR. TESTE FINAL</div>
+    <a href="#contato" class="topbar-cta">Agendar Consulta →</a>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge">🏥 Medicina de Excelência</div>
+      <h1>Resultados reais para quem busca <em>saúde de verdade</em></h1>
+      <p class="hero-sub">
+        Mais de [X] anos de experiência clínica unindo tecnologia e cuidado humanizado. 
+        Agende sua consulta e descubra um tratamento pensado para você.
+      </p>
+      <div class="hero-ctas">
+        <a href="#contato" class="btn-primary">📅 Agendar Consulta</a>
+        <a href="#sobre" class="btn-secondary">Conheça o Dr. →</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="doctor-card">
+        <div class="doctor-avatar">👨‍⚕️</div>
+        <div class="doctor-name">Dr. Teste Final</div>
+        <div class="doctor-spec">ESPECIALIDADE · CRM: XXXXX</div>
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-num">+500</div>
+            <div class="stat-label">Pacientes atendidos</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">98%</div>
+            <div class="stat-label">Satisfação geral</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">10+</div>
+            <div class="stat-label">Anos de experiência</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">4.9★</div>
+            <div class="stat-label">Avaliação Google</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><span class="trust-icon">🏥</span> Consultório próprio</div>
+  <div class="trust-item"><span class="trust-icon">✅</span> CRM Ativo</div>
+  <div class="trust-item"><span class="trust-icon">⭐</span> +100 avaliações 5 estrelas</div>
+  <div class="trust-item"><span class="trust-icon">📍</span> [Cidade, Estado]</div>
+  <div class="trust-item"><span class="trust-icon">💳</span> Aceita convênio e particular</div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="sobre">
+  <div class="section-inner">
+    <div class="section-label">Especialidades</div>
+    <h2>O que o Dr. Teste Final trata</h2>
+    <p class="subtitle">Diagnóstico preciso, tratamento personalizado e acompanhamento contínuo para cada paciente.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">🔬</div>
+        <h3>Procedimento Hero 1</h3>
+        <p>Descrição breve do procedimento principal. Técnica moderna com resultados comprovados e recuperação rápida.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💊</div>
+        <h3>Procedimento Hero 2</h3>
+        <p>Abordagem clínica personalizada, baseada em evidências científicas atualizadas e cuidado humanizado.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏃</div>
+        <h3>Procedimento Hero 3</h3>
+        <p>Tratamento focado no bem-estar do paciente, com protocolos avançados e suporte completo durante o processo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="results">
+  <div class="section-inner">
+    <div class="section-label">Resultados</div>
+    <h2>Números que provam nosso compromisso</h2>
+    <p class="subtitle">Cada dado representa um paciente cuidado com dedicação e excelência.</p>
+    <div class="results-grid">
+      <div class="result-card">
+        <div class="result-num">+500</div>
+        <div class="result-desc">Pacientes atendidos com sucesso nos últimos anos</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">4.9★</div>
+        <div class="result-desc">Avaliação média no Google — reconhecimento dos pacientes</div>
+      </div>
+      <div class="result-card">
+        <div class="result-num">10+</div>
+        <div class="result-desc">Anos de experiência clínica e formação especializada</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-inner">
+    <div class="section-label">Depoimentos</div>
+    <h2>O que dizem nossos pacientes</h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Fui atendida com muito respeito e atenção. O Dr. explicou tudo com clareza e o resultado do tratamento superou minhas expectativas. Super recomendo!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">M</div>
+          <div>
+            <div class="testi-name">Maria S.</div>
+            <div class="testi-spec">Paciente — Tratamento realizado em 2025</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Profissional incrível. Me senti acolhido desde o primeiro minuto. O diagnóstico foi preciso e o acompanhamento foi impecável do início ao fim."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">J</div>
+          <div>
+            <div class="testi-name">João P.</div>
+            <div class="testi-spec">Paciente — Tratamento realizado em 2025</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contato">
+  <div class="section-inner" style="text-align:center">
+    <div class="section-label" style="color:#7ecef4">Agende sua consulta</div>
+    <h2>Dê o primeiro passo para cuidar da sua saúde</h2>
+    <p>Preencha o formulário abaixo e nossa equipe entrará em contato em até 24h para confirmar sua consulta.</p>
+    <div class="cta-form">
+      <div class="form-group">
+        <label>Seu nome completo</label>
+        <input type="text" placeholder="Ex: Ana Rodrigues">
+      </div>
+      <div class="form-group">
+        <label>WhatsApp</label>
+        <input type="tel" placeholder="(11) 99999-9999">
+      </div>
+      <div class="form-group">
+        <label>Motivo da consulta (opcional)</label>
+        <input type="text" placeholder="Ex: Dor no joelho, consulta preventiva...">
+      </div>
+      <button class="form-submit">📅 Quero Agendar Minha Consulta</button>
+      <p class="form-note">🔒 Seus dados estão seguros. Não compartilhamos suas informações.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Dr. Teste Final — Todos os direitos reservados · dr.teste@icebergcompany.com.br</p>
+  <p style="margin-top:8px">⚠️ Esta é uma landing page de preview criada pela Pulso Digital para demonstração.</p>
+</footer>
+
+</body>
+</html>
